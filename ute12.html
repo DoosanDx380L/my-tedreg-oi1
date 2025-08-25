@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>เก็บข้อมูลผู้ใช้งาน</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      margin: 20px;
+      background: #eaf6fb; /* พื้นหลังฟ้าอ่อน */
+      color: #333;
+    }
+    h2, h3 {
+      text-align: center;
+      color: #0d6efd;
+    }
+    form {
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      max-width: 600px;
+      margin: 0 auto 20px;
+    }
+    input {
+      margin: 8px;
+      padding: 10px;
+      border: 1px solid #bcdffb;
+      border-radius: 8px;
+      width: calc(100% - 40px);
+      display: block;
+    }
+    button {
+      background: #0d6efd;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin-top: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #0a58ca;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    th, td {
+      border: 1px solid #bcdffb;
+      padding: 12px;
+      text-align: center;
+    }
+    th {
+      background: #0d6efd;
+      color: white;
+    }
+    tr:nth-child(even) {
+      background: #f1f9ff;
+    }
+    tr:hover {
+      background: #d9ecff;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>แบบฟอร์มเก็บข้อมูล</h2>
+
+  <form id="userForm">
+    <input type="text" id="fname" placeholder="ชื่อ" required>
+    <input type="text" id="lname" placeholder="นามสกุล" required>
+    <input type="text" id="no" placeholder="เลขที่" required>
+    <input type="tel" id="phone" placeholder="เบอร์โทร" required>
+    <input type="number" id="age" placeholder="อายุ" required>
+    <button type="submit">บันทึก</button>
+  </form>
+
+  <h3>ข้อมูลที่บันทึก</h3>
+  <table id="dataTable">
+    <thead>
+      <tr>
+        <th>ชื่อ</th>
+        <th>นามสกุล</th>
+        <th>เลขที่</th>
+        <th>เบอร์โทร</th>
+        <th>อายุ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- ข้อมูลจะถูกเพิ่มตรงนี้ -->
+    </tbody>
+  </table>
+
+  <script>
+    const form = document.getElementById("userForm");
+    const tableBody = document.querySelector("#dataTable tbody");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      // ดึงค่าจาก input
+      const fname = document.getElementById("fname").value;
+      const lname = document.getElementById("lname").value;
+      const no = document.getElementById("no").value;
+      const phone = document.getElementById("phone").value;
+      const age = document.getElementById("age").value;
+
+      // สร้างแถวใหม่ในตาราง
+      const newRow = document.createElement("tr");
+      newRow.innerHTML = `
+        <td>${fname}</td>
+        <td>${lname}</td>
+        <td>${no}</td>
+        <td>${phone}</td>
+        <td>${age}</td>
+      `;
+
+      tableBody.appendChild(newRow);
+
+      // ล้างค่าในฟอร์ม
+      form.reset();
+    });
+  </script>
+
+</body>
+</html>
